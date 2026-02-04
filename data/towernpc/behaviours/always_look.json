@@ -1,0 +1,15 @@
+{
+  "name": "towernpc.always_look",
+  "visible": false,
+  "configurations": [
+    {
+      "type": "add_tasks_to_activity",
+      "activity": "minecraft:core",
+      "tasksByPriority": {
+        "0": [
+          "look_at_entities"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "win": { "trigger": "cobblemon:battles_won" }
+  },
+  "rewards": {
+    "function": "towernpc:on_win_router"
+  }
+}

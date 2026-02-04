@@ -1,0 +1,76 @@
+{
+  "speakers": {
+    "npc": {
+      "name": { "type": "expression", "expression": "q.npc.name" },
+      "face": "q.npc.face(false);"
+    }
+  },
+  "pages": [
+    {
+      "id": "entry",
+      "lines": [],
+      "input": {
+        "type": "auto-continue",
+        "delay": 0.001,
+        "allowSkip": false,
+        "action": "q.dialogue.set_page(!q.player.has_tag('towernpclvl2_defeated') ? 'locked' : (q.player.has_tag('towernpclvl3_cooldown') ? 'cooldown' : 'start'));"
+      }
+    },
+    {
+      "id": "locked",
+      "speaker": "npc",
+      "lines": [
+        "Tu crois vraiment être prêt à m’affronter ? Ici, seuls les véritables dresseurs survivent à l’épreuve.",
+        "Reviens quand tu auras dépassé tes propres limites… si tu en es capable."
+      ],
+      "input": {
+        "type": "auto-continue",
+        "delay": 8,
+        "allowSkip": true,
+        "action": "q.dialogue.close();"
+      }
+    },
+    {
+      "id": "start",
+      "speaker": "npc",
+      "lines": [
+        "Tu as déjà accompli beaucoup de choses… mais face à moi, ça ne suffira pas. Si tu veux vraiment te mesurer au sommet, alors approche."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Oui",
+            "value": "yes",
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl3_pending 1');",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl3_pending_t 300');",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl3_cd 3600');",
+              "q.npc.start_battle(q.player, 'single');"
+            ]
+          },
+          {
+            "text": "Non",
+            "value": "no",
+            "action": ["q.dialogue.close();"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cooldown",
+      "speaker": "npc",
+      "lines": [
+        "Ne te précipite pas. Récupère, affûte ton esprit, et reviens quand tu seras digne de me défier à nouveau."
+      ],
+      "input": {
+        "type": "auto-continue",
+        "delay": 6,
+        "allowSkip": true,
+        "action": "q.dialogue.close();"
+      }
+    }
+  ]
+}

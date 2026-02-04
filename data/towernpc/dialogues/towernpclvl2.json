@@ -1,0 +1,76 @@
+{
+  "speakers": {
+    "npc": {
+      "name": { "type": "expression", "expression": "q.npc.name" },
+      "face": "q.npc.face(false);"
+    }
+  },
+  "pages": [
+    {
+      "id": "entry",
+      "lines": [],
+      "input": {
+        "type": "auto-continue",
+        "delay": 0.001,
+        "allowSkip": false,
+        "action": "q.dialogue.set_page(!q.player.has_tag('towernpclvl1_defeated') ? 'locked' : (q.player.has_tag('towernpclvl2_cooldown') ? 'cooldown' : 'start'));"
+      }
+    },
+    {
+      "id": "locked",
+      "speaker": "npc",
+      "lines": [
+        "Whoa, minute. Avant de pouvoir me combattre, tu dois d’abord faire tes preuves.",
+        "Reviens me voir quand tu auras un vrai niveau."
+      ],
+      "input": {
+        "type": "auto-continue",
+        "delay": 8,
+        "allowSkip": true,
+        "action": "q.dialogue.close();"
+      }
+    },
+    {
+      "id": "start",
+      "speaker": "npc",
+      "lines": [
+        "Tu as déjà fait tes preuves… mais ici, on ne laisse rien passer. Si tu penses être prêt, viens me défier."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Oui",
+            "value": "yes",
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl2_pending 1');",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl2_pending_t 240');",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl2_cd 3600');",
+              "q.npc.start_battle(q.player, 'single');"
+            ]
+          },
+          {
+            "text": "Non",
+            "value": "no",
+            "action": ["q.dialogue.close();"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cooldown",
+      "speaker": "npc",
+      "lines": [
+        "Pas si vite. Reprends ton souffle et reviens quand je serai prêt à te remettre à l’épreuve."
+      ],
+      "input": {
+        "type": "auto-continue",
+        "delay": 6,
+        "allowSkip": true,
+        "action": "q.dialogue.close();"
+      }
+    }
+  ]
+}

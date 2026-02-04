@@ -1,0 +1,13 @@
+{
+  "name": "towernpc:towernpclvl3",
+  "order": 0,
+  "variations": [
+    {
+      "aspects": [],
+      "poser": "cobblemon:standard",
+      "model": "cobblemon:steve.geo",
+      "texture": "towernpc:textures/npcs/towernpclvl3.png",
+      "layers": []
+    }
+  ]
+}<

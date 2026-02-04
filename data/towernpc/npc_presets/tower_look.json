@@ -1,0 +1,11 @@
+{
+  "behaviours": [
+    {
+      "type": "cobblemon:apply_behaviours",
+      "behaviours": [
+        "cobblemon:core",
+        "cobblemon:looks_around"
+      ]
+    }
+  ]
+}

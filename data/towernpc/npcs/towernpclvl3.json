@@ -1,0 +1,49 @@
+{
+  "name": "Maître de la Tour",
+  "hitbox": "player",
+  "resourceIdentifier": "towernpc:towernpclvl3",
+
+  "presets": ["towernpc:tower_look"],
+
+  "interaction": {
+    "type": "dialogue",
+    "dialogue": "towernpc:towernpclvl3"
+  },
+
+  "battleConfiguration": {
+    "canChallenge": true
+  },
+
+  "isMovable": false,
+  "canDespawn": false,
+  "isLeashable": false,
+  "isInvulnerable": true,
+  "allowProjectileHits": false,
+
+  "skill": 5,
+  "autoHealParty": true,
+  "randomizePartyOrder": true,
+  "hideNameTag": false,
+
+  "party": {
+    "type": "pool",
+    "minPokemon": 3,
+    "maxPokemon": 3,
+    "isStatic": false,
+    "useFixedRandom": false,
+    "pool": [
+      { "pokemon": "garchomp level=70 nature=jolly ability=roughskin ivs=31,31,31,31,31,31 evs=attack:252,speed:252,hp:4 moves=earthquake,outrage,poisonjab,swordsdance", "weight": 1 },
+      { "pokemon": "dragapult level=70 nature=timid ability=infiltrator ivs=31,31,31,31,31,31 evs=spatk:252,speed:252,hp:4 moves=shadowball,dracometeor,thunderbolt,uturn", "weight": 1 },
+      { "pokemon": "metagross level=70 nature=adamant ability=clearbody ivs=31,31,31,31,31,31 evs=hp:252,attack:252,def:4 moves=meteormash,zenheadbutt,earthquake,agility", "weight": 1 },
+      { "pokemon": "volcarona level=70 nature=timid ability=flamebody ivs=31,31,31,31,31,31 evs=spatk:252,speed:252,hp:4 moves=quiverdance,fierydance,bugbuzz,gigadrain", "weight": 1 },
+      { "pokemon": "excadrill level=70 nature=jolly ability=moldbreaker ivs=31,31,31,31,31,31 evs=attack:252,speed:252,hp:4 moves=earthquake,ironhead,rockslide,rapidspin", "weight": 1 },
+      { "pokemon": "hydreigon level=70 nature=timid ability=levitate ivs=31,31,31,31,31,31 evs=spatk:252,speed:252,hp:4 moves=darkpulse,dracometeor,flamethrower,uturn", "weight": 1 },
+      { "pokemon": "aegislash level=70 nature=brave ability=stancechange ivs=31,31,31,31,31,31 evs=hp:252,attack:252,spdef:4 moves=shadowball,shadowclaw,kingsshield,swordsdance", "weight": 1 },
+      { "pokemon": "greninja level=70 nature=timid ability=protean ivs=31,31,31,31,31,31 evs=spatk:252,speed:252,hp:4 moves=hydropump,icebeam,darkpulse,uturn", "weight": 1 },
+      { "pokemon": "salamence level=70 nature=naive ability=intimidate ivs=31,31,31,31,31,31 evs=attack:252,speed:252,hp:4 moves=dragondance,outrage,earthquake,fireblast", "weight": 1 },
+      { "pokemon": "tyranitar level=70 nature=adamant ability=sandstream ivs=31,31,31,31,31,31 evs=hp:252,attack:252,spdef:4 moves=stoneedge,crunch,earthquake,dragondance", "weight": 1 },
+      { "pokemon": "lucario level=70 nature=jolly ability=justified ivs=31,31,31,31,31,31 evs=attack:252,speed:252,hp:4 moves=closecombat,meteormash,extremespeed,swordsdance", "weight": 1 },
+      { "pokemon": "charizard level=70 nature=timid ability=blaze ivs=31,31,31,31,31,31 evs=spatk:252,speed:252,hp:4 moves=fireblast,airslash,dragonpulse,roost", "weight": 1 }
+    ]
+  }
+}

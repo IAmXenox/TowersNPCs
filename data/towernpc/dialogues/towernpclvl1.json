@@ -1,0 +1,64 @@
+{
+  "speakers": {
+    "npc": {
+      "name": { "type": "expression", "expression": "q.npc.name" },
+      "face": "q.npc.face(false);"
+    }
+  },
+  "pages": [
+    {
+      "id": "entry",
+      "input": {
+        "type": "auto-continue",
+        "delay": 0.001,
+        "allowSkip": false,
+        "action": "q.dialogue.set_page(q.player.has_tag('towernpclvl1_cooldown') ? 'cooldown' : 'start');"
+      },
+      "lines": []
+    },
+    {
+      "id": "start",
+      "speaker": "npc",
+      "lines": [
+        "Hé ! Tu veux tester ta team ? Parfait, j’adore voir de nouveaux talents éclore. Montre-moi ce que tu as dans le ventre !"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Oui",
+            "value": "yes",
+            "action": [
+              "q.dialogue.close();",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl1_pending 1');",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl1_pending_t 120');",
+              "q.run_command('scoreboard players set ' + q.player.username + ' towernpc_lvl1_cd 3600');",
+              "q.npc.start_battle(q.player, 'single');"
+            ]
+          },
+          {
+            "text": "Non",
+            "value": "no",
+            "action": [
+              "q.dialogue.close();"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cooldown",
+      "speaker": "npc",
+      "lines": [
+        "Doucement champion ! Laisse-moi me remettre en place et on remet ça plus tard."
+      ],
+      "input": {
+        "type": "auto-continue",
+        "delay": 3,
+        "allowSkip": true,
+        "action": "q.dialogue.close();"
+      }
+    }
+  ]
+}

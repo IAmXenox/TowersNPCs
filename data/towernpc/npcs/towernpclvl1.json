@@ -1,0 +1,49 @@
+{
+  "name": "Aspirant de la Tour",
+  "hitbox": "player",
+  "resourceIdentifier": "towernpc:towernpclvl1",
+
+  "presets": ["towernpc:tower_look"],
+
+  "interaction": {
+    "type": "dialogue",
+    "dialogue": "towernpc:towernpclvl1"
+  },
+
+  "battleConfiguration": {
+    "canChallenge": true
+  },
+
+  "isMovable": false,
+  "canDespawn": false,
+  "isLeashable": false,
+  "isInvulnerable": true,
+  "allowProjectileHits": false,
+
+  "skill": 5,
+  "autoHealParty": true,
+  "randomizePartyOrder": true,
+  "hideNameTag": false,
+
+  "party": {
+    "type": "pool",
+    "minPokemon": 3,
+    "maxPokemon": 3,
+    "isStatic": false,
+    "useFixedRandom": false,
+    "pool": [
+      { "pokemon": "noctowl level=20 nature=calm ability=insomnia ivs=31,31,31,31,31,31 evs=hp:252,spdef:252,def:4 moves=airslash,confusion,reflect,roost", "weight": 1 },
+      { "pokemon": "furret level=20 nature=jolly ability=keeneye ivs=31,31,31,31,31,31 evs=speed:252,attack:252,hp:4 moves=quickattack,slam,uturn,agility", "weight": 1 },
+      { "pokemon": "lanturn level=20 nature=bold ability=voltabsorb ivs=31,31,31,31,31,31 evs=hp:252,def:252,spatk:4 moves=scald,thunderbolt,confuseray,thunderwave", "weight": 1 },
+      { "pokemon": "magcargo level=20 nature=bold ability=flamebody ivs=31,31,31,31,31,31 evs=hp:252,def:252,spdef:4 moves=lavashell,rockthrow,willowisp,recover", "weight": 1 },
+      { "pokemon": "seviper level=20 nature=naive ability=shedskin ivs=31,31,31,31,31,31 evs=attack:128,spatk:128,speed:252 moves=poisonjab,flamethrower,crunch,glare", "weight": 1 },
+      { "pokemon": "kingler level=20 nature=adamant ability=hypercutters ivs=31,31,31,31,31,31 evs=attack:252,speed:252,hp:4 moves=crabhammer,rockslide,agility,metalclaw", "weight": 1 },
+      { "pokemon": "ledian level=20 nature=jolly ability=swarm ivs=31,31,31,31,31,31 evs=speed:252,attack:252,hp:4 moves=machpunch,aerialace,lightscreen,reflect", "weight": 1 },
+      { "pokemon": "sunflora level=20 nature=modest ability=chlorophyll ivs=31,31,31,31,31,31 evs=spatk:252,hp:252,def:4 moves=gigadrain,earthpower,leechseed,protect", "weight": 1 },
+      { "pokemon": "mawile level=20 nature=impish ability=hypercutters ivs=31,31,31,31,31,31 evs=hp:252,def:252,attack:4 moves=ironhead,bite,rocktomb,swordsdance", "weight": 1 },
+      { "pokemon": "girafarig level=20 nature=timid ability=innerfocus ivs=31,31,31,31,31,31 evs=speed:252,spatk:252,hp:4 moves=psychic,thunderbolt,calmmind,agility", "weight": 1 },
+      { "pokemon": "delibird level=20 nature=naive ability=hustle ivs=31,31,31,31,31,31 evs=speed:252,attack:128,spatk:128 moves=present,icebeam,quickattack,attract", "weight": 1 },
+      { "pokemon": "ariados level=20 nature=adamant ability=sniper ivs=31,31,31,31,31,31 evs=attack:252,hp:252,def:4 moves=poisonjab,leechlife,shadowclaw,stickyweb", "weight": 1 }
+    ]
+  }
+}
